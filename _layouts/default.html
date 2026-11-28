@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }}{% else %}Daymine{% endif %}</title>
+<meta name="description" content="Daymine puts the date, place and weather on your photos: an iPhone and iPad app.">
+<meta property="og:site_name" content="Daymine">
+<meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}Daymine{% endif %}">
+<meta property="og:description" content="Daymine puts the date, place and weather on your photos: an iPhone and iPad app.">
+<meta property="og:url" content="https://daymineapp.com{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://daymineapp.com/og-icon.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="The Daymine icon: a cream capital D and a yellow degree sign on red">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{ '/icon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/icon.png' | relative_url }}">
+<style>
+/* Daymine's look: plain system type, and the app's accent colours for marks: the icon's red (#e5341c) darkened
+   to pass 4.5:1 on a light page, and the degree sign's gold on a dark one. Light and dark follow the visitor's setting. */
+:root { color-scheme: light dark; --page: #fdfbf8; --ink: #1f1a14; --soft: #6b6259; --rule: #ece4da; --sunk: #f6efe6; --mark: #d02e18; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: 0 1rem 4rem; }
+a { color: var(--mark); text-underline-offset: 0.15em; }
+nav, footer, .apparatus { font-size: 15px; color: var(--soft); }
+nav { max-width: 40rem; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--mark); }
+nav .home { margin-right: auto; display: flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 600; }
+.app-icon { display: block; border-radius: 22.5%; }
+nav .app-icon { width: 28px; height: 28px; }
+h1, h2 { line-height: 1.2; }
+h1 { font-size: 2.4rem; margin: 1.5rem 0 0.5rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+code { font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--sunk); padding: 0.1em 0.3em; border-radius: 3px; }
+.hero { padding: 2.5rem 0 1rem; }
+.hero .app-icon { width: 120px; height: 120px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); }
+.hero h1 { margin-top: 1rem; }
+.hero .tagline { font-size: 1.25rem; color: var(--soft); margin: 0 0 0.75rem; }
+footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; border-top: 1px solid var(--rule); }
+footer p { margin: 0.3rem 0; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="home" href="{{ '/' | relative_url }}"><img class="app-icon" src="{{ '/icon.png' | relative_url }}" alt="" width="28" height="28">Daymine</a>
+  <a href="{{ '/#support' | relative_url }}">Support</a>
+  <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+</nav>
+<main>
+{{ content }}
+</main>
+<footer>
+  <p>Weather data from Apple Weather. <a href="https://developer.apple.com/weatherkit/data-source-attribution/">Other data sources</a>.</p>
+</footer>
+</body>
+</html>
