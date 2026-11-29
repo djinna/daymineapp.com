@@ -141,7 +141,7 @@ footer p { margin: 0.3rem 0; }
 </head>
 <body>
 <nav>
-  <a class="home" href="{{ '/' | relative_url }}"><img class="app-icon" src="{{ '/icon.png' | relative_url }}" alt="" width="28" height="28">Daymine</a>
+  <a class="home" href="{{ '/' | relative_url }}">{% unless page.url == '/' %}<img class="app-icon" src="{{ '/icon.png' | relative_url }}" alt="" width="28" height="28">{% endunless %}Daymine</a>
   <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
   <div id="theme-bar"></div>
 </nav>
