@@ -6,7 +6,7 @@ title: Daymine
 <div class="hero-text">
   <img class="app-icon" src="icon.png" srcset="og-icon.png 1024w" sizes="120px" alt="The Daymine icon: a cream capital D and a yellow degree sign on red" width="120" height="120">
   <h1>Daymine</h1>
-  <p class="tagline">Weather &amp; date on your photos.</p>
+  <p class="tagline">Stamp the day on your photos.</p>
   <p class="apparatus">In beta on TestFlight · iPhone and iPad, iOS 17 or later</p>
 </div>
 <div class="stickers">
