@@ -19,10 +19,11 @@
 <link rel="apple-touch-icon" href="{{ '/icon.png' | relative_url }}">
 <style>
 /* Daymine's look: plain system type, and the app's accent colours for marks: the icon's red (#e5341c) darkened
-   to pass 4.5:1 on a light page, and the degree sign's gold on a dark one. Light and dark follow the visitor's setting. */
-:root { color-scheme: light dark; --page: #fdfbf8; --ink: #1f1a14; --soft: #6b6259; --rule: #ece4da; --sunk: #f6efe6; --mark: #d02e18; }
+   to pass 4.5:1 on a light page, and the degree sign's gold on a dark one, with the app's label colours on the filled
+   button (white on the red 5.1:1, the icon's near-black on the gold 12.6:1). Light and dark follow the visitor's setting. */
+:root { color-scheme: light dark; --page: #fdfbf8; --ink: #1f1a14; --soft: #6b6259; --rule: #ece4da; --sunk: #f6efe6; --mark: #d02e18; --on-mark: #fff; }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; }
+  :root { --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; --on-mark: #170a0c; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -43,6 +44,13 @@ code { font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; background: 
 .hero .app-icon { width: 120px; height: 120px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); }
 .hero h1 { margin-top: 1rem; }
 .hero .tagline { font-size: 1.25rem; color: var(--soft); margin: 0 0 0.75rem; }
+/* The TestFlight button, as on Blyglet's site. Hover darkens rather than lightens: lighter red would put white text under 4.5:1. */
+.button {
+  display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--mark); color: var(--on-mark);
+  font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-decoration: none;
+}
+.button:hover { filter: brightness(0.92); }
+.hero .apparatus { margin-top: 0.75rem; }
 footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; border-top: 1px solid var(--rule); }
 footer p { margin: 0.3rem 0; }
 </style>
