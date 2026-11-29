@@ -5,11 +5,11 @@ permalink: /privacy/
 
 # Daymine privacy policy
 
-*Effective 2026-11-28.*
+*Effective 2026-11-29.*
 
 **The developer receives nothing about you.** There are no accounts, analytics, advertising or tracking, and no server run by the developer. The only exception is crash reports and feedback that you choose to send through Apple (see below).
 
-To put the weather and place name on a photo, the app asks Apple for them: Apple's weather service (WeatherKit) for the weather, and Apple's geocoding service for place names. Everything else stays on your device. Nothing goes to any other company.
+To put the weather and place name on a photo, the app asks Apple for them: Apple's weather service (WeatherKit) for the weather, and Apple's geocoding service for place names. Everything else stays on your device, and in your own iCloud if you use it. Nothing goes to any other company.
 
 ## What the app sends, and to whom
 
@@ -24,7 +24,7 @@ Nothing else leaves the app. The app doesn't send your photos anywhere: it reads
 
 - **History:** for each photo you save or share, a copy of the original photo (up to 4096 pixels on the long side), a small picture of the stamped result, and the settings to reopen it: the photo's date, time zone and position, the place name, the stamp's layout, and a note that its weather comes from Apple. The weather itself isn't kept, in History or in any cache on the device: it's looked up again when you reopen the photo, and if you're offline then, the photo opens with its date and place and the weather appears once you're back online. The small picture shows the stamp as you saved it, without the weather. (Photos stamped by beta builds up to 0.11 (12) do keep the weather those builds stored; see the end of this page.)
 - **Your layouts**, the current arrangement of the stamp, and your choices of temperature unit, snapping and the weather credit on photos.
-- **Your saved layouts in iCloud:** if you use iCloud, your saved layouts (their names and stamp settings: no photos, places or weather) are also kept in your iCloud account, so your other devices have them. Apple keeps them for you under its privacy policy; the developer can't see them.
+- **In your iCloud, if you use it:** your saved layouts (their names and stamp settings: no photos, places or weather) and the latest photos in your History (20 unless you choose 10, 50 or all under **Keep in iCloud** in About: each photo's copy, its small picture, and its settings: the date, time zone, position, place name and layout) are also kept in your iCloud account, so your other devices have them. Older photos stay in History on the devices that have them. History in iCloud counts toward your iCloud storage, and its settings are stored encrypted. Weather from Apple isn't kept there either. (Photos from beta builds up to 0.11 (12) take the weather they stored with them.) To keep History off iCloud, turn off **Sync History with iCloud** in About. Apple keeps all of this for you under its privacy policy; the developer can't see it.
 - **Shared photos:** when you share, the stamped photo is written to a temporary file for the app you share to. The file carries no GPS position or camera details, but its name gives the date and time set on the stamp (for example "Daymine 2026-06-21 1830.jpg"), and the picture shows whatever is on the stamp, the place name included if it's there. It's deleted the next time you share from the same window, or the next time the app starts.
 
 This is kept in the app's own storage, which iOS includes in your device's backups (to iCloud or to a computer) if you back up.
@@ -33,8 +33,8 @@ The app reads only the photos you pick. To save a stamped photo, it asks for per
 
 ## Deleting your data
 
-- **One photo:** in History, swipe left on it and tap Delete. This deletes Daymine's copy and its settings. Photos you saved to your library stay there; delete them in Photos.
-- **Everything:** delete the app. That removes its History, layouts and settings from the device. Copies in older backups are removed as those backups are replaced. Saved layouts in iCloud stay there after the app is deleted, so delete them in the app first (Layouts, then swipe one left) if you want them gone from iCloud too.
+- **One photo:** in History, swipe left on it and tap Delete. This deletes Daymine's copy and its settings, and, if History syncs with iCloud, the copy in iCloud and on your other devices too. Photos you saved to your library stay there; delete them in Photos.
+- **Everything:** delete the app. That removes its History, layouts and settings from the device. Copies in older backups are removed as those backups are replaced. Saved layouts and History in iCloud stay there after the app is deleted. To remove them from iCloud, delete them in the app first (Layouts or History, then swipe one left), or delete Daymine's data in iOS Settings: your name, then iCloud, then Manage Storage (or Storage), then Daymine. Deleting it there leaves History on your devices as it is, and Daymine stops syncing History until you turn the switch in About on again.
 
 The developer holds no data about you, so there is nothing to ask the developer to delete. What Apple keeps of the requests above is covered by [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
