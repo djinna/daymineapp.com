@@ -17,49 +17,133 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{{ '/icon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/icon.png' | relative_url }}">
+<script src="{{ '/assets/switcher.js' | relative_url }}"></script>
+<link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/fonts.css' | relative_url }}">
 <style>
-/* Daymine's look: plain system type, and the app's accent colours for marks: the icon's red (#e5341c) darkened
-   to pass 4.5:1 on a light page, and the degree sign's gold on a dark one, with the app's label colours on the filled
-   button (white on the red 5.1:1, the icon's near-black on the gold 12.6:1). Light and dark follow the visitor's setting. */
-:root { color-scheme: light dark; --page: #fdfbf8; --ink: #1f1a14; --soft: #6b6259; --rule: #ece4da; --sunk: #f6efe6; --mark: #d02e18; --on-mark: #fff; }
+/* Daymine's site, in Blyglet's look (2026-11-29): its self-hosted type and switcher (assets/switcher.js sets data-font,
+   and .light or .dark on <html>), with Daymine's own colours, light and dark only. Marks are the app's accents: the
+   icon's red (#e5341c) darkened to pass 4.5:1 on the light page, and the degree sign's gold on the dark one, with the
+   app's label colours on the filled button (white on the red 5.1:1, the icon's near-black on the gold 12.6:1). */
+:root { color-scheme: light; --prose: "JetBrains Mono", ui-monospace, Menlo, monospace; --prose-size: 18px;
+  --page: #fdfbf8; --ink: #1f1a14; --soft: #6b6259; --rule: #ece4da; --sunk: #f6efe6; --mark: #d02e18; --on-mark: #fff; }
+/* JetBrains Mono is the default type: the switcher sets data-font="jetbrains" (16px, below); with JavaScript off
+   there is no data-font, and the same face and size apply. The other faces keep the 18px above. */
+:root:not([data-font]) { --prose-size: 16px; }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; --on-mark: #170a0c; }
+  :root:not(.light) { color-scheme: dark; --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; --on-mark: #170a0c; }
 }
+:root.dark { color-scheme: dark; --page: #17130f; --ink: #efe8e0; --soft: #a89d91; --rule: #332a22; --sunk: #221c16; --mark: #ffc93c; --on-mark: #170a0c; }
+:root[data-font="daymine"] { --prose: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --prose-size: 17px; }
+:root[data-font="jetbrains"] { --prose: "JetBrains Mono", ui-monospace, Menlo, monospace; --prose-size: 16px; }
+:root[data-font="martian"] { --prose: "Martian Mono", ui-monospace, Menlo, monospace; --prose-size: 15px; }
+:root[data-font="plex"] { --prose: "IBM Plex Sans", -apple-system, sans-serif; }
+:root[data-font="geist"] { --prose: "Geist", -apple-system, sans-serif; }
+:root[data-font="literata"] { --prose: "Literata", Georgia, serif; }
+:root[data-font="ibm-serif"] { --prose: "IBM Plex Serif", Georgia, serif; }
+:root[data-font="source-serif"] { --prose: "Source Serif 4", Georgia, serif; }
+:root[data-font="newsreader"] { --prose: "Newsreader", Georgia, serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--page); color: var(--ink); font: var(--prose-size)/1.65 var(--prose); }
 main { max-width: 40rem; margin: 0 auto; padding: 0 1rem 4rem; }
 a { color: var(--mark); text-underline-offset: 0.15em; }
-nav, footer, .apparatus { font-size: 15px; color: var(--soft); }
-nav { max-width: 40rem; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
-nav a { color: var(--soft); text-decoration: none; }
+nav, footer, .apparatus { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--soft); }
+nav { max-width: 40rem; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: baseline; }
+/* The links share the switcher's type, and sit on one baseline with it. */
+nav a { color: var(--soft); text-decoration: none; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
 nav a:hover { color: var(--mark); }
-nav .home { margin-right: auto; display: flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 600; }
+nav .home { margin-right: auto; display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink); font: 600 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+nav .home .app-icon { width: 28px; height: 28px; align-self: center; } /* the wordmark's text, not the icon, sets the baseline */
 .app-icon { display: block; border-radius: 22.5%; }
-nav .app-icon { width: 28px; height: 28px; }
-h1, h2 { line-height: 1.2; }
-h1 { font-size: 2.4rem; margin: 1.5rem 0 0.5rem; }
-h2 { font-size: 1.4rem; margin: 2.5rem 0 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+h1, h2 { font-weight: 400; line-height: 1.15; }
+h1 { font-size: 2.6rem; margin: 1.5rem 0 0.5rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
 code { font: 0.85em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--sunk); padding: 0.1em 0.3em; border-radius: 3px; }
-.hero { padding: 2.5rem 0 1rem; }
+.hero { text-align: left; padding: 2.5rem 0 1rem; }
 .hero .app-icon { width: 120px; height: 120px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); }
 .hero h1 { margin-top: 1rem; }
-.hero .tagline { font-size: 1.25rem; color: var(--soft); margin: 0 0 0.75rem; }
-/* The TestFlight button, as on Blyglet's site. Hover darkens rather than lightens: lighter red would put white text under 4.5:1. */
+.hero .tagline { font-size: 1.25rem; color: var(--soft); margin: 0 0 1.5rem; }
+/* The TestFlight button. Hover darkens rather than lightens (Blyglet's lightens): lighter red would put white text under 4.5:1. */
 .button {
   display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--mark); color: var(--on-mark);
   font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-decoration: none;
 }
 .button:hover { filter: brightness(0.92); }
 .hero .apparatus { margin-top: 0.75rem; }
+/* Stamped photos as stickers beside the hero, or a band under it on phones: the six starting layouts, each drawn by the
+   app on one of its drawn sample photos, with made-up weather. They're pictures only; clicking does nothing. Each one's
+   place and tilt are in its style attribute. The corners are rounder than a print's but less than an icon's, so the
+   stamps' corner text isn't cut. */
+.hero-stickers { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.5rem; align-items: center; }
+@media (min-width: 1000px) { .hero-stickers { grid-template-columns: minmax(0, 1fr) 17rem; margin-right: -9rem; } }
+.stickers { min-width: 0; }
+.sticker-sheet { list-style: none; margin: 0; padding: 0; position: relative; height: 13.5rem; }
+.sticker-sheet li { position: absolute; left: var(--x); top: var(--y); z-index: var(--z); width: 76px; }
+.sticker-sheet li:hover { z-index: 30; }
+.sticker { display: block; width: 100%; height: auto; border-radius: 12%; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgb(0 0 0 / 0.2);
+  transform: rotate(var(--r)); transition: transform 0.2s; }
+.sticker:hover { transform: rotate(var(--r)) translateY(-3px); }
+/* Phones: one overlapping row, as on Blyglet's site; it scrolls sideways if it has to, and the edges fade. */
+@media (max-width: 640px) {
+  .hero-stickers { grid-template-columns: minmax(0, 1fr); }
+  .sticker-sheet { display: flex; height: auto; margin: 1.25rem -1rem 0; padding: 18px 12px 16px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 36px), transparent); }
+  .sticker-sheet::-webkit-scrollbar { display: none; }
+  .sticker-sheet li { position: relative; left: auto; top: var(--ny); z-index: auto; flex: 0 0 56px; width: 56px; }
+  .sticker-sheet li + li { margin-left: -8px; }
+  .sticker { transform: rotate(var(--nr)); }
+  .sticker:hover { transform: rotate(var(--nr)) translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) { .sticker { transition: none; } }
+#support { margin-top: 2rem; }
 footer { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; border-top: 1px solid var(--rule); }
 footer p { margin: 0.3rem 0; }
+
+/* The switcher: plain text controls in the nav, a list that drops below. */
+.theme-bar { position: relative; display: flex; align-items: baseline; gap: 0.65rem; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.theme-bar button { font: inherit; color: var(--soft); background: none; border: none; padding: 0; cursor: pointer; }
+.theme-bar .font-name { white-space: nowrap; }
+.theme-bar .font-name:hover, .theme-bar .dark-btn:hover { color: var(--ink); }
+.theme-bar .font-name::before { content: "Aa "; opacity: 0.7; }
+.theme-bar .font-name::after { content: " \25BE"; opacity: 0.7; }
+.theme-bar.expanded .font-name::after { content: " \25B4"; }
+.theme-bar .font-options {
+  display: none; position: absolute; top: calc(100% + 9px); right: 0; z-index: 80;
+  width: 300px; max-height: 70vh; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px;
+  background: var(--page); border-top: 1px solid var(--soft); border-bottom: 1px solid var(--soft);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+}
+.theme-bar.expanded .font-options { display: block; }
+.theme-opt-group + .theme-opt-group { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.theme-opt-label { padding: 0 0 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.theme-bar .theme-opt { --opt-name-size: 16px; --opt-sample-size: 17px; display: block; width: 100%; padding: 7px 0; text-align: left; }
+.theme-opt-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: var(--opt-name-size); white-space: nowrap; }
+.theme-current { color: var(--mark); font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.theme-sample { display: block; margin-top: 2px; font-size: var(--opt-sample-size); line-height: 1.22; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-bar .theme-opt:hover .theme-opt-name { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.theme-bar .theme-opt.active { color: var(--mark); }
+.theme-opt[data-font="jetbrains"] { --opt-name-size: 14px; --opt-sample-size: 14px; }
+.theme-opt[data-font="martian"] { --opt-name-size: 13px; --opt-sample-size: 13px; }
+.theme-opt[data-font="daymine"] .theme-opt-name, .theme-opt[data-font="daymine"] .theme-sample { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.theme-opt[data-font="jetbrains"] .theme-opt-name, .theme-opt[data-font="jetbrains"] .theme-sample { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.theme-opt[data-font="martian"] .theme-opt-name, .theme-opt[data-font="martian"] .theme-sample { font-family: "Martian Mono", ui-monospace, Menlo, monospace; }
+.theme-opt[data-font="plex"] .theme-opt-name, .theme-opt[data-font="plex"] .theme-sample { font-family: "IBM Plex Sans", -apple-system, sans-serif; }
+.theme-opt[data-font="geist"] .theme-opt-name, .theme-opt[data-font="geist"] .theme-sample { font-family: "Geist", -apple-system, sans-serif; }
+.theme-opt[data-font="literata"] .theme-opt-name, .theme-opt[data-font="literata"] .theme-sample { font-family: "Literata", Georgia, serif; }
+.theme-opt[data-font="ibm-serif"] .theme-opt-name, .theme-opt[data-font="ibm-serif"] .theme-sample { font-family: "IBM Plex Serif", Georgia, serif; }
+.theme-opt[data-font="source-serif"] .theme-opt-name, .theme-opt[data-font="source-serif"] .theme-sample { font-family: "Source Serif 4", Georgia, serif; }
+.theme-opt[data-font="newsreader"] .theme-opt-name, .theme-opt[data-font="newsreader"] .theme-sample { font-family: "Newsreader", Georgia, serif; }
+.theme-sep { width: 1px; height: 14px; background: var(--rule); align-self: center; }
+.theme-bar .dark-btn { font-size: 14px; }
+@media (max-width: 640px) { .theme-bar .font-options { left: 0; right: auto; width: min(300px, calc(100vw - 2rem)); } }
 </style>
 </head>
 <body>
 <nav>
   <a class="home" href="{{ '/' | relative_url }}"><img class="app-icon" src="{{ '/icon.png' | relative_url }}" alt="" width="28" height="28">Daymine</a>
-  <a href="{{ '/#support' | relative_url }}">Support</a>
   <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+  <div id="theme-bar"></div>
 </nav>
 <main>
 {{ content }}
