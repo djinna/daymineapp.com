@@ -26,7 +26,7 @@ Daymine stamps a photo with the day it was taken: the date and time, the place, 
 
 - **Open a photo** or take one. Daymine reads the date, time and location saved in the photo, and looks up the weather for that hour and place. Weather is available for photos from August 2021 on.
 - **No location in the photo?** Use where you are now, or search for a place.
-- **Arrange the stamp:** place, date and time, temperature, conditions, high and low, feels like, wind, a framed date and your own text. Drag, pinch to resize, and pick a typeface and colour. Start from one of six layouts, or save your own: with iCloud, your saved layouts are on your iPhone and iPad alike.
+- **Arrange the stamp:** place, date and time, temperature, conditions, high and low, feels like, wind, a framed date and your own text. Drag, pinch to resize, and pick a typeface and color. Start from one of six layouts, or save your own: with iCloud, your saved layouts are on your iPhone and iPad alike.
 - **Save or share.** A saved copy carries the date and location the stamp is set to (the photo's own, unless you changed them), so it sits next to the original in Photos. A shared copy has no location in its details.
 - **History** keeps every photo you've saved or shared, so you can reopen it exactly as it was.
 
