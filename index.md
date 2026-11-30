@@ -7,6 +7,7 @@ title: Daymine
   <img class="app-icon" src="icon.png" srcset="og-icon.png 1024w" sizes="120px" alt="The Daymine icon: a cream capital D and a yellow degree sign on red" width="120" height="120">
   <h1>Daymine</h1>
   <p class="tagline">Stamp the day on your photos.</p>
+  <a class="button" href="https://testflight.apple.com/join/4P9s3ps7">Join the beta on TestFlight</a>
   <p class="apparatus">In beta on TestFlight · iPhone and iPad, iOS 17 or later</p>
 </div>
 <div class="stickers">
